@@ -1,0 +1,96 @@
+import { FactionDefinition, FactionId } from '../types/game';
+
+export const FACTIONS: Record<FactionId, FactionDefinition> = {
+  patroons: {
+    id: 'patroons',
+    name: 'Patroons of Albany',
+    motto: 'Assiduity at the Statehouse',
+    capitalId: 'albany',
+    color: '#2563eb',
+    lightFill: '#93c5fd',
+    darkBadge: '#1e3a8a',
+    textOnBadge: '#eff6ff',
+    perks: [
+      '+20% Gold income from all territories and buildings',
+      'Begins campaign with +10 bonus Gold in treasury',
+    ],
+    defaultPersonality: 'builder',
+  },
+  collar_city: {
+    id: 'collar_city',
+    name: 'Collar City Foundry',
+    motto: 'Iron, Steam & Burden Wheels',
+    capitalId: 'troy',
+    color: '#b91c1c',
+    lightFill: '#fca5a5',
+    darkBadge: '#7f1d1d',
+    textOnBadge: '#fef2f2',
+    perks: [
+      '+2 Industry income every turn',
+      '-20% Gold cost on all territory buildings and Wonders',
+    ],
+    defaultPersonality: 'expansionist',
+  },
+  electric_valley: {
+    id: 'electric_valley',
+    name: 'Electric Valley Guild',
+    motto: 'The City That Lights the World',
+    capitalId: 'schenectady',
+    color: '#0f766e',
+    lightFill: '#5eead4',
+    darkBadge: '#115e59',
+    textOnBadge: '#f0fdfa',
+    perks: [
+      '+25% Science output toward technology research',
+      'Starts with +6 Science head start on first Era I tech',
+    ],
+    defaultPersonality: 'scientist',
+  },
+  saratoga_turf: {
+    id: 'saratoga_turf',
+    name: 'Saratoga Thoroughbreds',
+    motto: 'Health, History & High Stakes',
+    capitalId: 'saratoga_springs',
+    color: '#15803d',
+    lightFill: '#86efac',
+    darkBadge: '#14532d',
+    textOnBadge: '#f0fdf4',
+    perks: [
+      '+1 reinforcement per turn for every Major Hub controlled',
+      '+1 Attacker top-die bonus when attacking from non-Highland corridors',
+    ],
+    defaultPersonality: 'expansionist',
+  },
+  adirondack_rangers: {
+    id: 'adirondack_rangers',
+    name: 'Adirondack Rangers',
+    motto: 'Hold the Northern Passes',
+    capitalId: 'glens_falls',
+    color: '#4338ca',
+    lightFill: '#a5b4fc',
+    darkBadge: '#312e81',
+    textOnBadge: '#eef2ff',
+    perks: [
+      '+1 extra Defender top-die bonus in Highland territories',
+      'Starts with a free Palisade Fort in Glens Falls',
+    ],
+    defaultPersonality: 'fortress',
+  },
+  hudson_artisans: {
+    id: 'hudson_artisans',
+    name: 'Hudson River Artisans',
+    motto: 'Tidewater Trade & Civic Pride',
+    capitalId: 'hudson',
+    color: '#c2410c',
+    lightFill: '#fdba74',
+    darkBadge: '#7c2d12',
+    textOnBadge: '#fff7ed',
+    perks: [
+      '+2 Gold income per River Port controlled',
+      '+50% Gold and Science yields from Civic/Event cards',
+    ],
+    defaultPersonality: 'builder',
+  },
+};
+
+export const FACTION_LIST: FactionDefinition[] = Object.values(FACTIONS);

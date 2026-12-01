@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-serif: 'Crimson Pro', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --parchment-bg: #f4ede0;
+    --parchment-edge: #e4d6bd;
+    --hud-bg: #0f172a;
+    --hud-panel: #162032;
+    --brass: #c89b3c;
+    --river-blue: #4a8db7;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(200, 155, 60, 0.45) rgba(11, 17, 32, 0.85);
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: rgba(11, 17, 32, 0.92);
+    border-left: 1px solid rgba(200, 155, 60, 0.14);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(212, 168, 72, 0.58), rgba(146, 108, 36, 0.68));
+    border-radius: 9999px;
+    border: 2px solid rgba(11, 17, 32, 0.88);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(235, 191, 94, 0.82), rgba(182, 136, 48, 0.88));
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b1120;
+    color: #f1f5f9;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-atlas {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  letter-spacing: 0.015em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-brass {
+  background: linear-gradient(
+    165deg,
+    rgba(24, 34, 54, 0.96) 0%,
+    rgba(15, 23, 42, 0.97) 56%,
+    rgba(9, 14, 28, 0.99) 100%
+  );
+  border: 1px solid rgba(200, 155, 60, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 224, 154, 0.16),
+    inset 0 0 0 1px rgba(2, 6, 23, 0.45),
+    0 12px 30px -10px rgba(2, 6, 23, 0.78);
+}
+
+.parchment-card {
+  background-color: #f4ebd8;
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(255, 252, 244, 0.68) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 88%, rgba(186, 154, 98, 0.22) 0%, transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 92, 48, 0.025) 0px,
+      rgba(120, 92, 48, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(120, 92, 48, 0.018) 0px,
+      rgba(120, 92, 48, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(155deg, #f8f1e2 0%, #efe2c8 52%, #e6d3b0 100%);
+  border: 1px solid rgba(166, 124, 56, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 0 18px rgba(139, 101, 44, 0.14),
+    0 8px 20px -6px rgba(2, 6, 23, 0.55);
+  color: #292015;
+}
+
+@keyframes pulse-border {
+  0%, 100% {
+    stroke-opacity: 0.95;
+  }
+  50% {
+    stroke-opacity: 0.4;
+  }
+}
+
+.animate-target-pulse {
+  animation: pulse-border 1.6s ease-in-out infinite;
+}
+
+@keyframes arrow-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-arrow-dash {
+  animation: arrow-dash 1s linear infinite;
+}
+
+@keyframes dice-tumble {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.72) rotate(-18deg) translateY(-6px);
+  }
+  48% {
+    opacity: 1;
+    transform: scale(1.1) rotate(9deg) translateY(2px);
+  }
+  78% {
+    transform: scale(0.97) rotate(-3deg) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translateY(0);
+  }
+}
+
+.animate-dice-tumble {
+  animation: dice-tumble 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shockwave-ring {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.92;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-shockwave-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shockwave-ring 1.35s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes river-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.animate-river-flow {
+  animation: river-flow 3.6s linear infinite;
+}
+
+@keyframes modal-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-rise {
+  animation: modal-rise 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes badge-pop {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.72);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-badge-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: badge-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
